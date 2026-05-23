@@ -5,9 +5,9 @@ import VariableProximity from "./components/VariableProximity/VariableProximity"
 import BackgroundPage from "./pages/backgroundpage";
 import Dock from "./components/Dock/Dock";
 import { assets } from "./assets/assets";
-import './Ui/App.css'
+import "./Ui/App.css";
 
-import LoaderPage from  "./pages/loader.jsx";
+import LoaderPage from "./pages/loader.jsx";
 import LoginPage from "./pages/login.jsx";
 import Header from "./pages/header";
 import Folder from "./pages/folder";
@@ -22,15 +22,87 @@ export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   const dockItems = [
-    { icon: ( <img src={assets.finder} alt="Finder" style={{ width: 50, height: 50 }}/>),label: "Finder", onClick: () => navigate("/folder"),},
-    { icon: ( <img src={assets.launcher} alt="Launcher" style={{ width: 50, height: 50 }}/>),label: "Launcher", onClick: () => navigate("/Launcher"),},
-    { icon: ( <img src={assets.calender} alt="calender" style={{ width: 50, height: 50 }}/>),label: "calender",onClick: () => navigate("/calender"),},
-    { icon: ( <img src={assets.mail} alt="Mail" style={{ width: 50, height: 50 }}/>),label: "Mail",onClick: () => navigate("/Mail"),},
-    { icon: ( <img src={assets.settings} alt="settings" style={{ width: 50, height: 50 }}/>),label: "settings", onClick: () => navigate("/settings"),},
-    { icon: (<img src={assets.appleTV} alt="AppleTV" style={{ width: 50, height: 50 }}/>),label: "AppleTV",onClick: () => navigate("/appleTV"),},
+    {
+      icon: (
+        <img
+          src={assets.finder}
+          alt="Finder"
+          style={{ width: 50, height: 50 }}
+        />
+      ),
+      label: "Finder",
+      onClick: () => navigate("/folder"),
+    },
+    {
+      icon: (
+        <img
+          src={assets.launcher}
+          alt="Launcher"
+          style={{ width: 50, height: 50 }}
+        />
+      ),
+      label: "Launcher",
+      onClick: () => navigate("/Launcher"),
+    },
+    {
+      icon: (
+        <img
+          src={assets.calender}
+          alt="calender"
+          style={{ width: 50, height: 50 }}
+        />
+      ),
+      label: "calender",
+      onClick: () => navigate("/calender"),
+    },
+    {
+      icon: (
+        <img src={assets.mail} alt="Mail" style={{ width: 50, height: 50 }} />
+      ),
+      label: "Mail",
+      onClick: () => navigate("/Mail"),
+    },
+    {
+      icon: (
+        <img
+          src={assets.settings}
+          alt="settings"
+          style={{ width: 50, height: 50 }}
+        />
+      ),
+      label: "settings",
+      onClick: () => navigate("/settings"),
+    },
+    {
+      icon: (
+        <img
+          src={assets.appleTV}
+          alt="AppleTV"
+          style={{ width: 50, height: 50 }}
+        />
+      ),
+      label: "AppleTV",
+      onClick: () => navigate("/appleTV"),
+    },
     { type: "divider" },
-    { icon: (<img src={assets.folder} alt="Folder" style={{ width: 50, height: 50 }}/>),label: "Folder",onClick: () => navigate("/folder"),},
-    { icon: (<img src={assets.trash} alt="Trash" style={{ width: 50, height: 50 }}/>),label: "Trash",onClick: () => navigate("/Trash"),},
+    {
+      icon: (
+        <img
+          src={assets.folder}
+          alt="Folder"
+          style={{ width: 50, height: 50 }}
+        />
+      ),
+      label: "Folder",
+      onClick: () => navigate("/folder"),
+    },
+    {
+      icon: (
+        <img src={assets.trash} alt="Trash" style={{ width: 50, height: 50 }} />
+      ),
+      label: "Trash",
+      onClick: () => navigate("/Trash"),
+    },
   ];
 
   return (
@@ -46,7 +118,7 @@ export default function App() {
       {/* 3. Desktop Environment (always mounts, but only interactable/visible after login if we wanted to. We just let the overlays cover it.) */}
       <Header />
       <BackgroundPage />
-      
+
       {/* Center Title */}
       <div
         ref={containerRef}
@@ -71,7 +143,12 @@ export default function App() {
           containerRef={containerRef}
           radius={100}
           falloff="linear"
-          style={{ zIndex:2,  fontSize: "140px", fontWeight: 900,fontStyle:"italic" }}
+          style={{
+            zIndex: 2,
+            fontSize: "140px",
+            fontWeight: 900,
+            fontStyle: "italic",
+          }}
         />
       </div>
 
@@ -95,7 +172,7 @@ export default function App() {
       {/* Dock */}
       <div
         style={{
-          padding:0,
+          padding: 0,
           position: "fixed",
           top: "0",
           bottom: "0",
@@ -116,4 +193,3 @@ export default function App() {
     </div>
   );
 }
-
