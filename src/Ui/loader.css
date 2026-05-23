@@ -1,0 +1,180 @@
+.linux-root {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  color: #fff;
+  font-family: 'Courier New', Courier, monospace;
+  z-index: 9999;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+  transition: opacity 0.8s ease;
+}
+
+.linux-root.exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Kali Specific Styles */
+.kali-theme .kali-ascii {
+  color: #268bd2; /* Kali Dragon Blue */
+  white-space: pre;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.kali-os-title {
+  color: #e5e7eb;
+  font-weight: normal;
+  margin-top: 15px;
+}
+
+.kali-prompt .kali-user {
+  color: #ff5555; /* root user is red in Kali */
+  font-weight: bold;
+}
+
+.kali-prompt .kali-colon {
+  color: #e5e7eb;
+}
+
+.kali-prompt .kali-dir {
+  color: #3465a4; /* Blue dir */
+  font-weight: bold;
+}
+
+.kali-prompt .kali-hash {
+  color: #e5e7eb;
+  font-weight: bold;
+}
+
+.kali-command {
+  color: #fff;
+  margin-left: 8px;
+}
+
+.linux-warn {
+  color: #eab308 !important; /* Yellow */
+}
+
+.linux-terminal {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.5;
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.linux-terminal::-webkit-scrollbar {
+  display: none;
+}
+
+.linux-line {
+  margin-bottom: 2px;
+  word-wrap: break-word;
+}
+
+.linux-bracket {
+  color: #a3a3a3;
+}
+
+.linux-ok {
+  color: #22c55e; /* Green color for OK */
+  font-weight: bold;
+}
+
+.linux-msg {
+  color: #e5e7eb;
+}
+
+.linux-prompt {
+  color: #fff;
+  font-weight: bold;
+  margin-top: 10px;
+  display: inline-block;
+}
+
+.linux-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background-color: #fff;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-top: 4px;
+}
+
+.linux-cursor-inline {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background-color: #fff;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* From Uiverse.io by devkatyall */ 
+.shine {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.3);
+  background: #222 linear-gradient(linear,left top,right top,from(#222),to(#222),
+      color-stop(0.5, #fff)
+    ) 0 0 no-repeat;
+  background-image: -webkit-linear-gradient(
+    -40deg,
+    transparent 0%,
+    transparent 40%,
+    #fff 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-background-size: 50px;
+  background-size: 50px;
+  -webkit-animation: zezzz;
+  animation: zezzz;
+  -webkit-animation-duration: 3s;
+  animation-duration: 3s;
+  -webkit-animation-iteration-count: infinite;
+  animation-iteration-count: infinite;
+  margin-top: 25px;
+}
+@-webkit-keyframes zezzz {
+  0%,
+  10% {
+    background-position: -200px;
+  }
+  20% {
+    background-position: top left;
+  }
+  100% {
+    background-position: 200px;
+  }
+}
+@keyframes zezzz {
+  0%,
+  10% {
+    background-position: -200px;
+  }
+  20% {
+    background-position: top left;
+  }
+  100% {
+    background-position: 200px;
+  }
+}

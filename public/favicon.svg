@@ -1,0 +1,39 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="50%" stop-color="#B3E5FC"/>
+      <stop offset="100%" stop-color="#01579B"/>
+    </linearGradient>
+
+    <filter id="cyan-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0 0 0 0.9  0 0 0 0 1  0 0 0 0.8 0" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1000" fill="#020408"/>
+
+  <!-- Frame -->
+  <g filter="url(#cyan-glow)" transform="translate(500, 420)">
+    <circle r="220" stroke="url(#metal)" stroke-width="6" opacity="0.5" stroke-dasharray="200 50 100 20"/>
+    <circle r="200" stroke="#00E5FF" stroke-width="10" opacity="0.8" stroke-dasharray="10 30"/>
+  </g>
+
+  <!-- Central V -->
+  <g filter="url(#cyan-glow)" transform="translate(500, 400)">
+    <path d="M-180 -180 L-10 180 L10 180 L180 -180" stroke="url(#metal)" stroke-width="70" stroke-linejoin="miter" />
+    <path d="M-160 -170 L-5 165 L5 165 L160 -170" stroke="white" stroke-width="8" opacity="0.6"/>
+  </g>
+
+  <!-- Text -->
+  <g filter="url(#cyan-glow)" transform="translate(500, 780)">
+    <text text-anchor="middle" fill="url(#metal)" font-family="Orbitron, sans-serif" font-size="140" font-weight="900" letter-spacing="15">
+      VOIDOS
+    </text>
+  </g>
+</svg>

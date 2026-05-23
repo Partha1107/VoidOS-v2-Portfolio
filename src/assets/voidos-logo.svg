@@ -1,0 +1,99 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Filter for the digital noise/grain seen in the image -->
+    <filter id="noise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.4 0"/>
+    </filter>
+
+    <!-- Metallic Gradient for the V and Text -->
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="25%" stop-color="#81D4FA"/>
+      <stop offset="50%" stop-color="#B3E5FC"/>
+      <stop offset="75%" stop-color="#4FC3F7"/>
+      <stop offset="100%" stop-color="#01579B"/>
+    </linearGradient>
+
+    <!-- Cyan Glow Filter -->
+    <filter id="cyan-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0 0 0 0.9  0 0 0 0 1  0 0 0 0.8 0" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Glitch Displacement Filter -->
+    <filter id="glitch" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01 0.2" numOctaves="1" result="glitch-noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="glitch-noise" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="1000" fill="#020408"/>
+  <rect width="1000" height="1000" filter="url(#noise)" opacity="0.5"/>
+
+  <!-- Radial Background Glow -->
+  <circle cx="500" cy="400" r="400" fill="radial-gradient(circle, rgba(0,229,255,0.1) 0%, rgba(0,0,0,0) 70%)" opacity="0.3"/>
+
+  <!-- Circular Frame -->
+  <g filter="url(#cyan-glow)" transform="translate(500, 420)">
+    <!-- Outer Rings -->
+    <circle r="220" stroke="url(#metal)" stroke-width="3" opacity="0.4" stroke-dasharray="200 50 100 20"/>
+    <circle r="200" stroke="#00E5FF" stroke-width="5" opacity="0.6" stroke-dasharray="10 30"/>
+    <circle r="185" stroke="url(#metal)" stroke-width="2" opacity="0.3"/>
+    
+    <!-- Glitched Segments -->
+    <path d="M-150 -100 L-180 -120" stroke="#00E5FF" stroke-width="4" opacity="0.8"/>
+    <path d="M150 100 L180 120" stroke="#00E5FF" stroke-width="4" opacity="0.8"/>
+  </g>
+
+  <!-- Central Metallic V -->
+  <g filter="url(#cyan-glow)" transform="translate(500, 400)">
+    <!-- Main V Body -->
+    <path d="M-180 -180 L-10 180 L10 180 L180 -180" 
+      stroke="url(#metal)" 
+      stroke-width="55" 
+      stroke-linejoin="miter" 
+      filter="url(#glitch)"
+    />
+    <!-- Inner Highlight -->
+    <path d="M-160 -170 L-5 165 L5 165 L160 -170" stroke="white" stroke-width="4" opacity="0.5"/>
+    
+    <!-- Glitch Rects -->
+    <rect x="-200" y="-100" width="80" height="4" fill="#00E5FF" opacity="0.6"/>
+    <rect x="120" y="50" width="100" height="2" fill="#00E5FF" opacity="0.4"/>
+    <rect x="-50" y="100" width="100" height="6" fill="#00E5FF" opacity="0.7"/>
+  </g>
+
+  <!-- Horizontal Glitch Lines -->
+  <g opacity="0.3">
+    <rect x="100" y="350" width="800" height="1" fill="#00E5FF"/>
+    <rect x="200" y="450" width="600" height="1" fill="#00E5FF"/>
+    <rect x="150" y="380" width="700" height="2" fill="#00E5FF" opacity="0.2"/>
+  </g>
+
+  <!-- VOIDOS Text -->
+  <g filter="url(#cyan-glow)" transform="translate(500, 750)">
+    <text text-anchor="middle" fill="url(#metal)" font-family="Orbitron, sans-serif" font-size="110" font-weight="900" letter-spacing="25">
+      VOIDOS
+    </text>
+    <!-- Text Glitch Offset -->
+    <text text-anchor="middle" fill="#00E5FF" font-family="Orbitron, sans-serif" font-size="110" font-weight="900" letter-spacing="25" opacity="0.3" transform="translate(3, -2)">
+      VOIDOS
+    </text>
+    
+    <!-- Underline Glitch -->
+    <rect x="-350" y="20" width="700" height="3" fill="#00E5FF" opacity="0.6"/>
+    <rect x="-100" y="28" width="200" height="1" fill="#00E5FF" opacity="0.8"/>
+  </g>
+
+  <!-- Small Glow Particles -->
+  <circle cx="200" cy="200" r="2" fill="white" opacity="0.8"/>
+  <circle cx="800" cy="150" r="1.5" fill="white" opacity="0.6"/>
+  <circle cx="850" cy="600" r="3" fill="#00E5FF" opacity="0.4"/>
+  <circle cx="150" cy="800" r="2" fill="#00E5FF" opacity="0.5"/>
+</svg>

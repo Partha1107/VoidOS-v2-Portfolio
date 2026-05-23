@@ -1,0 +1,117 @@
+.dock-outer {
+  margin: 0 0.5rem;
+  display: flex;
+  max-width: 100%;
+  max-height: 100%;
+  align-items: center;
+  position: relative;
+}
+
+.dock-outer.vertical {
+  margin: 0.5rem 0;
+  flex-direction: column;
+}
+
+.dock-panel {
+  position: absolute;
+  display: flex;
+  background-color: rgba(18, 15, 23, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 1.5rem;
+}
+
+.dock-panel.horizontal {
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: flex-end;
+  width: fit-content;
+  gap: 1rem;
+  padding: 0 0.75rem 0.75rem;
+}
+
+.dock-panel.vertical {
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: fit-content;
+  gap: 1rem;
+  padding: 0.75rem 0.75rem 0.75rem 0.75rem; /* Will be adjusted by React component's width style */
+}
+
+.dock-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s ease;
+}
+
+.dock-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dock-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.dock-label {
+  position: absolute;
+  white-space: pre;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(18, 15, 23, 0.8);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.dock-panel.horizontal .dock-label {
+  top: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dock-panel.vertical .dock-label {
+  right: calc(100% + 15px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.dock-divider {
+  background-color: rgba(255, 255, 255, 0.2);
+  align-self: center;
+}
+
+.dock-panel.horizontal .dock-divider {
+  width: 1px;
+  height: 40px;
+  margin: 0 4px;
+}
+
+.dock-panel.vertical .dock-divider {
+  height: 1px;
+  width: 40px;
+  margin: 4px 0;
+}
